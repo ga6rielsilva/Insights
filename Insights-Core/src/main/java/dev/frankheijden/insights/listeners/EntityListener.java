@@ -5,6 +5,7 @@ import dev.frankheijden.insights.api.annotations.AllowPriorityOverride;
 import dev.frankheijden.insights.api.events.EntityRemoveFromWorldEvent;
 import dev.frankheijden.insights.api.listeners.InsightsListener;
 import dev.frankheijden.insights.api.objects.wrappers.ScanObject;
+import dev.frankheijden.insights.api.utils.EnumUtils;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 import org.bukkit.entity.AnimalTamer;
@@ -41,9 +42,13 @@ public class EntityListener extends InsightsListener {
             EntityType.END_CRYSTAL,
             EntityType.ITEM_FRAME,
             EntityType.GLOW_ITEM_FRAME,
-            EntityType.PAINTING,
-            EntityType.CUSHION
+            EntityType.PAINTING
     );
+
+    static {
+        // Cushions only exist since 26.3
+        LIMITED_ENTITIES.addAll(EnumUtils.getEnumsByRegex("CUSHION", EntityType.class));
+    }
 
     private final Set<UUID> removedEntities;
 

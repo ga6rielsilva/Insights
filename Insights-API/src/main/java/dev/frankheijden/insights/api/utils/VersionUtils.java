@@ -5,6 +5,7 @@ import java.util.regex.Pattern;
 public class VersionUtils {
 
     public static final boolean IS_PAPER = classExists("io.papermc.paper.threadedregions.scheduler.ScheduledTask");
+    public static final boolean HAS_ENTITY_BREAK_EVENT = classExists("io.papermc.paper.event.entity.EntityBreakEvent");
     private static final Pattern INTEGER_PATTERN = Pattern.compile("[^0-9]");
 
     private VersionUtils() {}

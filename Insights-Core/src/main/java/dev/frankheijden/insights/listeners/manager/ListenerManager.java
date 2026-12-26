@@ -10,6 +10,7 @@ import dev.frankheijden.insights.listeners.BlockListener;
 import dev.frankheijden.insights.listeners.ChunkListener;
 import dev.frankheijden.insights.listeners.EntityListener;
 import dev.frankheijden.insights.listeners.PaperBlockListener;
+import dev.frankheijden.insights.listeners.PaperEntityBreakListener;
 import dev.frankheijden.insights.listeners.PaperEntityListener;
 import dev.frankheijden.insights.listeners.PistonListener;
 import dev.frankheijden.insights.listeners.PlayerListener;
@@ -84,7 +85,11 @@ public class ListenerManager implements InsightsListenerManager {
         this.chunkListener = new ChunkListener(plugin);
         this.blockListener = new BlockListener(plugin);
         this.worldListener = new WorldListener(plugin);
-        this.paperEntityListener = VersionUtils.IS_PAPER ? new PaperEntityListener(plugin) : null;
+        if (VersionUtils.HAS_ENTITY_BREAK_EVENT) {
+            this.paperEntityListener = new PaperEntityBreakListener(plugin);
+        } else {
+            this.paperEntityListener = VersionUtils.IS_PAPER ? new PaperEntityListener(plugin) : null;
+        }
         this.paperBlockListener = VersionUtils.IS_PAPER ? new PaperBlockListener(plugin) : null;
         this.entityListener = VersionUtils.IS_PAPER ? null : new EntityListener(plugin);
         this.pistonListener = new PistonListener(plugin);
